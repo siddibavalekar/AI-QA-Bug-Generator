@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Bug Ticket Generator</title>
+</head>
+<body>
+  <h2>AI QA Bug Generator</h2>
+
+  <textarea id="issue" rows="5" cols="50" placeholder="Describe the bug"></textarea>
+  <br><br>
+  <button onclick="generateBug()">Generate Ticket</button>
+
+  <pre id="result"></pre>
+
+  <script>
+    async function generateBug() {
+      const issue = document.getElementById("issue").value;
+      const response = await fetch("http://localhost:3000/generate-bug", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ issue })
+      });
+      const data = await response.json();
+      document.getElementById("result").innerText = data.ticket || data.error;
+    }
+  </script>
+</body>
+</html>
